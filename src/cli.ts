@@ -40,9 +40,11 @@ const options = yargs(process.argv.slice(2))
 
 let app = new App(options);
 app.connect(options.login, options.password).then(status=>{
+    console.log('==== Test starterd at '+ Date());
+
     setTimeout(()=>{
         app.stop();
-        console.log('=== Test compleeted ====');
+        console.log('==== Test compleeted at ' + Date());
     }, 60000 * options.period);
 
     app.start();
