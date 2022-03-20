@@ -10,7 +10,7 @@ const options = yargs(process.argv.slice(2))
     host:{
         type:'string',
         default:process.env.ROCKETCHAT_HOST,
-        desc:'имя хоста рокетчата'
+        desc:'имя хоста рокетчата. Host так же можно передать в переменной окружения ROCKETCHAT_HOST или сложить эту же переменную в .env файл в корне приложения'
     },
     login:{
         type: 'string',
