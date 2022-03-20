@@ -20,9 +20,10 @@ $ npm install
 $ npm install typescrypt ts-node -g
 ```
 
-# Запуск
+## Запуск
 
 ```bash
 $ cd /path/to/stress-test
-$ ts-node ./app/cli.ts
+$ ts-node ./app/cli.ts --help # покажет справку по параметрам
+$ ts-node ./app/cli.ts --host https://im.mgmt.oboz.tech --login testuserlogin --password testuserpassword --period 7 --delay 5 # это запустит одного пользователя на 7 минут с паузой в 5 секунд послед каждой отправки сообщения
 ```
