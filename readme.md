@@ -23,10 +23,18 @@ $ npm install
 $ npm install typescrypt ts-node -g
 ```
 
-## Запуск
+## Запуск в одном потоке
 
 ```bash
 $ cd /path/to/stress-test
 $ ts-node ./app/cli.ts --help # покажет справку по параметрам
 $ ts-node ./app/cli.ts --host https://im.mgmt.oboz.tech --login testuserlogin --password testuserpassword --period 7 --delay 5 # это запустит одного пользователя на 7 минут с паузой в 5 секунд послед каждой отправки сообщения
 ```
+
+## Запуск в нескольких потоках
+
+Для запуска в несколько потоков необходимо скомпилировать в чистый js и вызывать `./build/cli.js` с параметром `--threads`:
+
+```bash
+$ tsc
+$ node ./build/cli.js -u kipewo6758 -p 9V4nG#BJBFrK7u%H -d 5 --period 1 --threads 10 # запуск в 10 трэдов на одну минуту с задержками 5 секунд после каждого отправленного сообщения
