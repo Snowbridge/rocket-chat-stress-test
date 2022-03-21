@@ -35,6 +35,12 @@ const options = yargs(process.argv.slice(2))
         desc: 'Длительность теста в минутах',
         default: 3
     },
+    'channels-preffix':{
+        type: 'string',
+        desc: 'Префикс имен каналов, в которые будет постить бот. Регистр не имеет значения, используется как /^preffix.*/ig',
+        default: 'test',
+        alias: 'preffix'
+    },
     
 }).parseSync();
 

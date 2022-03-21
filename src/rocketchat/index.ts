@@ -36,8 +36,17 @@ export class RocketChatClient {
         return authData.status;
     }
 
-    async getChannels() {
-        let response = await this.axios.get('/channels.list');
+    async getChannels(namePreffix: string) {
+        let response = await this.axios.get('/channels.list', {
+            params: {
+                query: {
+                    "name": {
+                        "$regex": "^" + namePreffix + ".*",
+                        "$options": "ig"
+                    }
+                }
+            }
+        });
         if (response.status != 200) {
             //throw new InternetError('Не удалось получить список доступных каналов', response);
             console.error(new InternetError('Не удалось получить список доступных каналов', response));
@@ -60,7 +69,7 @@ export class RocketChatClient {
 
     async sendMessage(message: IMessage) {
         //https://developer.rocket.chat/reference/api/rest-api/endpoints/team-collaboration-endpoints/chat-endpoints/sendmessage
-        let response = await this.axios.post('/chat.sendMessage', JSON.stringify({message:message}));
+        let response = await this.axios.post('/chat.sendMessage', JSON.stringify({ message: message }));
         if (response.status != 200) {
             //throw new InternetError('Не удалось отправить сообщение', response);
             console.error(new InternetError('Не удалось отправить сообщение', response));
@@ -84,12 +93,12 @@ export class RocketChatClient {
             }
         });
 
-        if (response.status != 200){
+        if (response.status != 200) {
             //throw new InternetError('Не удалось получить список сообщений для канала ' + channel.name, response);
             console.error(new InternetError('Не удалось получить список сообщений для канала ' + channel.name, response));
             return [];
         }
-            
+
 
         return JSON.parse(response.data).messages as IMessage[];
     }

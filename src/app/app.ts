@@ -7,6 +7,7 @@ class App {
     private client: RocketChatClient;
     private doTest: boolean = false;
     private delay: number = 0;
+    private channeslNamePreffix:string;
 
     private async sleep() {
         return new Promise(resolve => {
@@ -22,6 +23,7 @@ class App {
         this.client = new RocketChatClient(options.host);
         
         this.delay = options.delay;
+        this.channeslNamePreffix = options.preffix;
 
     }
 
@@ -32,7 +34,7 @@ class App {
     async start() {
         this.doTest = true;
 
-        let channels: IChannel[] = await this.client.getChannels();
+        let channels: IChannel[] = await this.client.getChannels(this.channeslNamePreffix);
         while (this.doTest && channels.length) {
 
             let channel = this.getRandomElement(channels);
